@@ -4,7 +4,6 @@ import pandas as pd
 import streamlit as st
 import numpy as np
 import time as t
-import plotly as pt
 import requests as rq
 import datetime
 
