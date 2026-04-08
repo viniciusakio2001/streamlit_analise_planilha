@@ -43,9 +43,9 @@ def calculo(df:pd.DataFrame):
 
     # Relativo
     df_data['Diferencia Mensal Relativo'] = df_data['Valor'] / df_data['lag_1'] - 1
-    df_data['Evolução 6m Relativa'] = df_data['Valor'].rolling(6).apply(lambda x: x[-1] / x[0])
-    df_data['Evolução 12m Relativa'] = df_data['Valor'].rolling(12).apply(lambda x: x[-1] / x[0])
-    df_data['Evolução 24m Relativa'] = df_data['Valor'].rolling(24).apply(lambda x: x[-1] / x[0])
+    df_data['Evolução 6m Relativa'] = df_data['Valor'].rolling(6).apply(lambda x: x.iloc[-1] / x.iloc[0])
+    df_data['Evolução 12m Relativa'] = df_data['Valor'].rolling(12).apply(lambda x: x.iloc[-1] / x.iloc[0])
+    df_data['Evolução 24m Relativa'] = df_data['Valor'].rolling(24).apply(lambda x: x.iloc[-1] / x.iloc[0])
     # Deletando a coluna drop
     df_data = df_data.drop('lag_1', axis=1)
 
