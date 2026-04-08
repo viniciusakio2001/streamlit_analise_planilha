@@ -37,9 +37,9 @@ def calculo(df:pd.DataFrame):
     df_data['Media 6m diferencia mensal abs'] = df_data['Diferencia Mensal abs'].rolling(6).mean()
     df_data['Media Anual diferencia mensal abs'] = df_data['Diferencia Mensal abs'].rolling(12).mean()
     df_data['Media 2 anos diferencia mensal abs'] = df_data['Diferencia Mensal abs'].rolling(24).mean()
-    df_data['Evolução 6m abs'] = df_data['Valor'].rolling(6).apply(lambda x: x[-1] / x[0]) 
-    df_data['Evolução 12m abs'] = df_data['Valor'].rolling(12).apply(lambda x: x[-1] / x[0])
-    df_data['Evolução 24m abs'] = df_data['Valor'].rolling(24).apply(lambda x: x[-1] / x[0])
+    df_data['Evolução 6m abs'] = df_data['Valor'].rolling(6).apply(lambda x: x.iloc[-1] / x.iloc[0])
+    df_data['Evolução 6m abs'] = df_data['Valor'].rolling(12).apply(lambda x: x.iloc[-1] / x.iloc[0])
+    df_data['Evolução 6m abs'] = df_data['Valor'].rolling(24).apply(lambda x: x.iloc[-1] / x.iloc[0])
 
     # Relativo
     df_data['Diferencia Mensal Relativo'] = df_data['Valor'] / df_data['lag_1'] - 1
